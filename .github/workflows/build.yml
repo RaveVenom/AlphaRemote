@@ -1,1 +1,14 @@
-
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - run: xcodebuild -project AlphaRemote.xcodeproj -scheme AlphaRemote -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: mkdir Payload && cp -r build/Build/Products/Release-iphoneos/AlphaRemote.app Payload/ && zip -r AlphaRemote.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AlphaRemote
+          path: AlphaRemote.ipa
