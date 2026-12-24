@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-15
+    defaults:
+      run:
+        working-directory: AlphaRemote
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen && xcodegen generate
@@ -11,4 +14,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: AlphaRemote
-          path: AlphaRemote.ipa
+          path: AlphaRemote/AlphaRemote.ipa
